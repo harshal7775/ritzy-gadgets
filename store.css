@@ -213,3 +213,4 @@ header nav a { white-space: nowrap; }
   .stage-foot .guide {display:none}
 }
 @media(max-width:360px){.case .logo {font-size:19px}.case header[data-shell]{padding:0 2px}.hero-copy h1{font-size:36px}.search {max-width:100%}.search input{width:100%;min-width:0}.featured-tile{aspect-ratio:auto}.features-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){ .hero-art img { transform:none !important; } }
