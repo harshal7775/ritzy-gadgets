@@ -79,3 +79,21 @@ footer[data-shell] .logo i {background:#eee;color:#252525}
   .toolbar label {width:100%}.toolbar input {width:100%}
   footer[data-shell] {gap:26px 16px}.collection-banner>div {padding:20px}
 }
+
+@media(max-width:970px) {
+  .market-layout > *, .item-layout > *, .toolbar > *, footer[data-shell] > div { min-width:0; }
+  footer[data-shell] a { overflow-wrap:anywhere; }
+}
+@media(max-width:760px) {
+  .market-layout,.item-layout {grid-template-columns:minmax(0,1fr)}
+  .department-nav>div {max-width:100%;overscroll-behavior-x:contain}
+  .department-nav a {flex:none}
+  .market input,.market select,.order-page input,.order-page select,.order-page textarea {max-width:100%;font-size:16px}
+  .collection-banner h1 {overflow-wrap:anywhere}
+}
+@media(max-width:500px) {
+  .collection-banner {grid-template-columns:minmax(0,1fr);min-height:0}
+  .collection-banner figure {height:clamp(125px,39vw,180px);min-height:0}
+  .collection-banner>div {padding:20px}
+  header[data-shell] {gap:6px}
+}

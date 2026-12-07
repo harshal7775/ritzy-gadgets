@@ -9,7 +9,7 @@ const art = [...document.querySelectorAll(".hero-art img")];
 const selectors = [...document.querySelectorAll(".picker button")];
 const track = $(".track");
 const pinned = $(".pinned");
-const staticLayout = matchMedia("(prefers-reduced-motion: reduce), (max-height:560px) and (orientation: landscape)");
+const staticLayout = matchMedia("(max-width:600px), (prefers-reduced-motion: reduce), (max-height:560px) and (orientation: landscape)");
 let scene = -1;
 let frame = 0;
 let staticScene = 0;
@@ -112,3 +112,4 @@ document.addEventListener("click", event => {
 groups[0].open = true;
 openDepartment(location.hash);
 window.addEventListener("hashchange", () => openDepartment(location.hash));
+

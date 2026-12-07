@@ -193,3 +193,17 @@ header nav a { white-space: nowrap; }
 .featured-tile:focus-within { outline:2px solid #77522b; outline-offset:2px; }
 @media(max-width:600px){.featured-tile { min-height:250px; }.tile-caption .product-line { min-height:40px; }}
 .features-grid .featured-tile { width:100%; min-width:0; }
+
+@media(max-width:600px) {
+  .enhanced .track {height:auto}
+  .pinned {position:relative;height:auto;min-height:0}
+  .case {height:auto;grid-template-rows:56px auto 64px}
+  .stage {display:grid;grid-template-rows:auto clamp(160px,48vw,250px) auto auto;gap:10px;padding:24px 18px 14px}
+  .hero-copy,.hero-art,.picker,.stage-foot {position:relative;inset:auto;transform:none;width:auto}
+  .hero-art {height:100%;width:90%;justify-self:center}
+  .picker {display:flex;justify-content:center}
+  .picker button {width:44px}
+  .stage-foot {min-height:30px}
+  .stage-foot .guide {display:none}
+}
+@media(max-width:360px){.case .logo {font-size:19px}.case header[data-shell]{padding:0 2px}.hero-copy h1{font-size:36px}.search {max-width:100%}.search input{width:100%;min-width:0}.featured-tile{aspect-ratio:auto}.features-grid{grid-template-columns:minmax(0,1fr)}}
