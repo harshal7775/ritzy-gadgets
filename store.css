@@ -219,20 +219,18 @@ header nav a { white-space: nowrap; }
 @media(max-width:600px){ .hero-art img { transform:none !important; } }
 
 
-.featured .features-grid { grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(12px,1.3vw,22px); }
-.features-grid .featured-tile { grid-column:span 2; aspect-ratio:auto; min-height:clamp(310px,28vw,460px); border-radius:8px; }
-.features-grid .featured-tile:nth-child(-n+2), .features-grid .featured-tile:nth-last-child(-n+2) { grid-column:span 3; }
+.featured .features-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,1.3vw,22px); }
+.features-grid .featured-tile { aspect-ratio:auto; min-height:clamp(220px,18vw,260px); border-radius:8px; }
 .featured-tile .category-frame { border-radius:0; }
 .featured-tile .category-frame img { object-position:center 38%; }
-.featured-tile .tile-caption { margin:0; padding:65px clamp(16px,2vw,30px) 20px; background:linear-gradient(transparent,rgba(12,15,18,.82) 40%,#101215f2); color:white; border:0; border-radius:0; box-shadow:none; }
-.tile-caption h3 { font-size:clamp(23px,2.4vw,40px); letter-spacing:-.045em; margin-bottom:10px; }
+.featured-tile .tile-caption { margin:0; padding:36px clamp(14px,1.4vw,22px) 12px; background:linear-gradient(transparent,rgba(12,15,18,.82) 40%,#101215f2); color:white; border:0; border-radius:0; box-shadow:none; }
+.tile-caption h3 { font-size:clamp(20px,1.6vw,28px); letter-spacing:-.045em; margin-bottom:10px; }
 .featured-tile .product-line { display:inline-flex; align-items:center; gap:8px; padding:6px 0; margin-right:14px; color:white; border:0; text-decoration:underline; text-decoration-color:#ffffff7a; text-underline-offset:4px; }
 @media(max-width:800px) {
  .featured .features-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .featured .features-grid .featured-tile {grid-column:auto}
- .featured .features-grid .featured-tile:first-child {grid-column:1/-1}
 }
 @media(max-width:600px) {
  .featured .features-grid {grid-template-columns:minmax(0,1fr)}
- .featured .features-grid .featured-tile {min-height:320px}
+ .featured .features-grid .featured-tile {min-height:224px}
 }
