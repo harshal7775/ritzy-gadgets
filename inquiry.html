@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Order enquiry | Ritzy Gadgets</title>
+  <link rel="stylesheet" href="store.css">
+  <link rel="stylesheet" href="interior.css">
+  <link rel="stylesheet" href="orders.css">
+  <script src="catalog.js" defer></script>
+  <script src="bag-state.js" defer></script>
+  <script src="shared.js" defer></script>
+  <script src="orders.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#order-main">Skip to content</a>
+  <header data-shell></header>
+  <main class="order-page" id="order-main" data-view="inquiry">
+    <nav class="order-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span id="crumb-title">Order enquiry</span></nav>
+    <div class="order-title"><h1 id="enquiry-title">Order enquiry</h1></div>
+    <div class="order-layout">
+      <section class="order-card enquiry-card">
+        <form id="enquiry-form">
+          <h2>Request details</h2>
+          <div id="single-product"><label for="enquiry-product">Product</label><input id="enquiry-product" list="product-names" maxlength="200" placeholder="Choose or enter a product" required><datalist id="product-names"></datalist>
+          <label for="enquiry-quantity">Quantity</label><input id="enquiry-quantity" type="number" min="1" max="99" step="1" value="1" required></div>
+          <label for="enquiry-notes" id="notes-label">What would you like to know?</label><textarea id="enquiry-notes" maxlength="1500" rows="4"></textarea>
+          <button class="order-button" type="submit">Review request</button>
+        </form>
+        <section id="enquiry-review" hidden aria-labelledby="review-title"><h2 id="review-title" tabindex="-1">Review your request</h2><pre class="order-preview" id="review-text"></pre>
+          <button type="button" class="order-text-btn" id="edit-enquiry">Edit details</button>
+          <form id="save-enquiry" hidden><h3>Save your enquiry with Ritzy</h3><label for="customer-name">Name</label><input id="customer-name" autocomplete="name" maxlength="100" required><label for="customer-email">Email</label><input id="customer-email" autocomplete="email" type="email" maxlength="200" required><button class="order-button" type="submit">Save enquiry</button></form>
+          <p id="save-result" role="status"></p>
+          <h3>Share your request</h3><div class="order-actions"><a class="order-button" id="email-enquiry">Email Ritzy</a><a class="order-ghost" id="whatsapp-enquiry" target="_blank" rel="noopener noreferrer">Choose WhatsApp recipient</a><button class="order-ghost" type="button" id="copy-enquiry">Copy request</button></div>
+          <p class="order-note">Email opens a draft addressed to Ritzy. In WhatsApp, select your contact and review the message before sending.</p>
+        </section>
+      </section>
+      <aside class="order-card enquiry-aside"><h2 id="selection-heading">Your selection</h2><div id="enquiry-selection"></div><p class="order-note">Ritzy Gadgets can confirm availability and final pricing.</p><a href="mailto:connect@ritzygadgets.com">connect@ritzygadgets.com</a></aside>
+    </div>
+    <noscript><a href="mailto:connect@ritzygadgets.com">Email Ritzy Gadgets</a> to prepare your order enquiry.</noscript>
+  </main>
+  <footer data-shell></footer>
+</body>
+</html>

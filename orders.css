@@ -1,0 +1,58 @@
+.order-page { max-width: 1320px; min-height: 65vh; margin: 0 auto; padding: 28px clamp(18px,5vw,80px) 80px; }
+.order-crumb { display:flex; flex-wrap:wrap; gap:.5rem; color:#65635d; font-size:.875rem; }
+.order-crumb a:hover,.order-title a:hover,.enquiry-aside a:hover { text-decoration:underline; }
+.order-title { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap: 16px; margin:42px 0 30px; }
+.order-title h1 { font-size:clamp(2.8rem,6vw,5.5rem); letter-spacing:-.07em; line-height:1; }
+.order-title a,.enquiry-aside>a { font-size:.95rem; text-decoration:underline; text-underline-offset:4px; }
+.order-layout { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(270px,1fr); gap:24px; align-items:start; }
+.order-card,.order-empty,.bag-lines { background:#fffefa; border:1px solid #d7d5ce; border-radius:18px; padding:clamp(22px,3vw,44px); }
+.order-card h2,.order-empty h2 { font-size:clamp(1.55rem,3vw,2.25rem); font-weight:620; letter-spacing:-.055em; }
+.order-page h3 { letter-spacing:-.04em; line-height:1.2; }
+.order-page p,.order-page label,.order-facts,.order-page input,.order-page textarea { font-size:1rem; line-height:1.5; }
+.order-page p { color:#55534c; }
+.bag-lines { padding:0 20px; }
+.bag-row { display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center; padding:22px 0; border-bottom:1px solid #dedbd2; }
+.bag-row:last-child { border-bottom:0; }
+.bag-row h3 { margin:3px 0 7px; font-size:1.28rem; }
+.bag-row h3 a:hover { text-decoration:underline; }
+.bag-row .bag-meta { font-size:.85rem; margin:0; }
+.bag-row .bag-line-price { text-align:right; font-size:1.1rem; font-weight:650; }
+.bag-quantity { display:inline-flex; align-items:center; gap:8px; background:#f5f3ed; border:1px solid #d4d1c9; border-radius:40px; }
+.bag-quantity button { background:transparent; border:0; font-size:19px; width:36px; height:36px; border-radius:50%; }
+.bag-quantity button:disabled { opacity:.3; }
+.bag-quantity output { min-width:18px; text-align:center; }
+.order-text-btn { width:fit-content; border:0; background:none; text-decoration:underline; text-underline-offset:3px; font:inherit; cursor:pointer; }
+.bag-row .order-text-btn { justify-self:end; }
+.order-facts { margin:20px 0; }
+.order-facts>div { display:flex; justify-content:space-between; align-items:baseline; gap:15px; padding:10px 0; border-bottom:1px solid #ddd9cf; }
+.order-facts dd { margin:0; font-weight:640; }
+.order-button,.order-ghost { display:inline-flex; justify-content:center; align-items:center; width:fit-content; min-height:44px; border-radius:30px; border:1px solid #272727; padding:11px 19px; background:#242524; color:#fff; font-weight:600; font-size:.93rem; cursor:pointer; }
+.order-button:hover { background:#483624; }
+.order-button:disabled { opacity:.55; }
+.order-ghost { background:transparent; color:#242524; border-color:#c6c4ba; }
+.order-ghost:hover { background:#f3eee3; }
+.stretch { width:100%; }
+.order-empty { padding:clamp(28px,6vw,75px); }
+.order-empty p { max-width:52ch; }
+.enquiry-card form { display:grid; gap:10px; }
+.enquiry-card h2 { margin-bottom:20px; }
+.enquiry-card h3 { margin:28px 0 10px; }
+.enquiry-card label { display:block; color:#393a34; font-weight:600; }
+.enquiry-card input,.enquiry-card textarea { width:100%; padding:11px 13px; border:1px solid #bbb8ae; border-radius:7px; font:inherit; color:#222; background:white; }
+.enquiry-card input[type="number"] { max-width:100px; }
+.enquiry-card #single-product { display:grid; gap:8px; }
+.order-actions { display:flex; gap:8px; flex-wrap:wrap; }
+.order-preview { margin:10px 0 15px; background:#f1f1eb; padding:16px; border-radius:8px; white-space:pre-wrap; overflow-wrap:anywhere; font:1rem/1.6 "Segoe UI",Arial,sans-serif; }
+.enquiry-aside { background:#eeeae0; }
+.enquiry-aside ul { list-style:none; padding:0; }
+.enquiry-aside li { display:flex; justify-content:space-between; gap:15px; padding:10px 0; border-bottom:1px solid #d3cfc5; }
+.order-page .order-note { font-size:.875rem; line-height:1.6; }
+.order-sr { position:absolute; height:1px; width:1px; overflow:hidden; clip-path:inset(50%); }
+#save-result:not(:empty) { padding:12px 14px; background:#f1eadc; border-radius:8px; }
+.order-page [hidden] { display:none!important; }
+@media(max-width:760px) {
+  .order-title { margin:28px 0 20px; }
+  .order-layout { grid-template-columns:1fr; gap:16px; }
+  .bag-lines { padding:0 16px; }
+  .bag-row { gap:10px; }
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Shopping bag | Ritzy Gadgets</title>
+  <link rel="stylesheet" href="store.css">
+  <link rel="stylesheet" href="interior.css">
+  <link rel="stylesheet" href="orders.css">
+  <script src="catalog.js" defer></script>
+  <script src="bag-state.js" defer></script>
+  <script src="shared.js" defer></script>
+  <script src="orders.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#order-main">Skip to content</a>
+  <header data-shell></header>
+  <main class="order-page" id="order-main" data-view="bag">
+    <nav class="order-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / Shopping bag</nav>
+    <div class="order-title"><h1>Shopping bag</h1><a href="shop.html">Continue shopping</a></div>
+    <div id="bag-empty" hidden class="order-empty"><h2>Your bag is empty.</h2><p>Explore the Ritzy Gadgets collection and add the products you’d like to enquire about.</p><a class="order-button" href="shop.html">Explore products</a></div>
+    <div id="bag-content" class="order-layout" hidden>
+      <section class="bag-lines" aria-label="Products in your bag"><div id="bag-lines"></div></section>
+      <aside class="order-card totals-card"><h2>Bag summary</h2><dl class="order-facts"><div><dt>Items</dt><dd id="item-count"></dd></div><div><dt>Catalog subtotal</dt><dd id="subtotal"></dd></div></dl><p id="price-note">Ritzy can confirm current pricing, delivery and availability when you enquire.</p><a class="order-button stretch" href="inquiry.html?type=bag">Review order enquiry</a></aside>
+    </div>
+    <p class="order-sr" aria-live="polite" id="bag-status"></p>
+    <noscript>Enable JavaScript to manage your bag. <a href="mailto:connect@ritzygadgets.com">Email Ritzy Gadgets</a> for help.</noscript>
+  </main>
+  <footer data-shell></footer>
+</body>
+</html>
