@@ -5,8 +5,8 @@
 .filmstrip {grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .filmstrip a {margin:0;padding:4px 8px;gap:8px;min-height:44px;font-size:clamp(12px,.86vw,15px);line-height:1.2}
 .strip-photo {flex:0 0 clamp(36px,3.6vw,68px);aspect-ratio:1.5;background:#eee var(--photo) center/cover no-repeat;border-radius:6px}
-@media(max-width:1150px){.filmstrip{display:flex;overflow-x:auto;max-width:100%;min-width:0;scroll-snap-type:x proximity}.filmstrip a{flex:none;scroll-snap-align:start;padding:4px 12px;font-size:13px}.strip-photo{flex-basis:44px}.case{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.filmstrip a{padding:3px 9px}.strip-photo{flex-basis:38px}}
+@media(max-width:1150px){.filmstrip{display:flex;overflow-x:auto;max-width:100%;min-width:0;scroll-snap-type:x proximity}.filmstrip a{flex:none;scroll-snap-align:start;padding:4px 12px;font-size:13px}.strip-photo{flex:0 0 44px;width:44px}.case{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.filmstrip a{padding:3px 9px}.strip-photo{flex:0 0 38px;width:38px}.filmstrip a{width:max-content;white-space:nowrap}}
 </style></head>
 <body><a class="skip" href="#collection">Skip to products</a>
 <main>
