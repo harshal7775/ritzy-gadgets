@@ -113,3 +113,29 @@ groups[0].open = true;
 openDepartment(location.hash);
 window.addEventListener("hashchange", () => openDepartment(location.hash));
 
+
+const showcase = document.querySelector(".features-grid");
+const panels = [...showcase.querySelectorAll(".featured-tile")];
+const categoryMenu = document.createElement("div");
+categoryMenu.className = "showcase-menu";
+categoryMenu.setAttribute("role","group");
+categoryMenu.setAttribute("aria-label","Featured categories");
+const buttons = panels.map((panel,index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = panel.querySelector("h3").textContent;
+  panel.id = "featured-category-" + index;
+  button.setAttribute("aria-controls",panel.id);
+  button.addEventListener("click", () => showCategory(index));
+  categoryMenu.append(button);
+  return button;
+});
+function showCategory(index) {
+  panels.forEach((panel,i) => {
+    panel.hidden = i !== index;
+    buttons[i].setAttribute("aria-pressed",String(i === index));
+  });
+}
+showCategory(0);
+showcase.prepend(categoryMenu);
+showcase.classList.add("category-showcase");
