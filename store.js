@@ -55,7 +55,18 @@ function fitProductImages() {
 }
 fitProductImages();
 draw();
-window.addEventListener("scroll", scheduleDraw, {passive:true});
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      window.addEventListener("scroll", scheduleDraw, {passive:true});
+      scheduleDraw();
+    } else {
+      window.removeEventListener("scroll", scheduleDraw);
+    }
+  }).observe(track);
+} else {
+  window.addEventListener("scroll", scheduleDraw, {passive:true});
+}
 window.addEventListener("resize", fitProductImages);
 staticLayout.addEventListener("change", scheduleDraw);
 selectors.forEach((button, index) => button.addEventListener("click", () => {
