@@ -167,3 +167,17 @@ header nav a { white-space: nowrap; }
   .enhanced .track { height: auto; }
   .pinned { position: relative; }
 }
+
+.category-frame { display:block; overflow:hidden; border-radius:12px; background:#eeede9; }
+.category-frame img { display:block; }
+.department li img { width:clamp(40px,5vw,68px); height:auto; aspect-ratio:1; object-fit:contain; flex:none; }
+.department li a > div { flex:1; min-width:0; overflow-wrap:anywhere; }
+@media (min-width:601px) and (max-width:950px) { .features-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (prefers-reduced-motion:no-preference) {
+  .category-frame img { transition:transform .45s ease; }
+  .card-cover:is(:hover,:focus-visible) img { transform:scale(1.035); }
+  @supports (animation-timeline:view()) {
+    .features-grid article { animation:category-arrive linear both; animation-timeline:view(); animation-range:entry 0% entry 90%; }
+    @keyframes category-arrive { from { transform:translateY(18px); } to { transform:translateY(0); } }
+  }
+}
