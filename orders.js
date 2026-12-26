@@ -38,7 +38,7 @@
   if(get("bag-lines")) {bag.subscribe(drawBag);drawBag();return;}
   const params=new URLSearchParams(location.search);
   const mode=params.get("type"),isBag=mode==="bag";
-  const title=isBag?"Order enquiry":mode==="prebook"?"Prebooking enquiry":"Personalized order";
+  const title=isBag?"Order enquiry":mode==="prebook"?"Launch update request":mode==="quote"?"Availability request":"Personalized order";
   get("enquiry-title").textContent=get("crumb-title").textContent=title;
   get("single-product").hidden=isBag;
   get("enquiry-product").required=!isBag;

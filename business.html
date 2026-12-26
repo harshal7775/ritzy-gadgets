@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Business & Bulk | Ritzy Gadgets</title><link rel="stylesheet" href="store.css"><link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="editorial.css"><link rel="stylesheet" href="growth.css"><script src="bag-state.js" defer></script><script src="shared.js" defer></script><script src="business.js" defer></script></head><body class="inside editorial"><a class="skip" href="#main">Skip to content</a><header data-shell></header><main class="ed-main" id="main"><nav class="ed-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">Business & Bulk</span></nav><section class="ed-intro"><p class="ed-label">Business &amp; Bulk</p><h1>Technology for your team</h1><p>Tell us about employee onboarding, corporate gifts, event requirements or IT procurement. Ritzy can review your quantities, branding and destination requirements.</p></section>
+<form id="rfq-form" class="rfq-form">
+<h2>Prepare a quote request</h2><p>Review your request, then send it through your email app. Price, supply and delivery require confirmation.</p><div class="rfq-fields">
+<label>Company<input name="company" autocomplete="organization" required maxlength="160"></label>
+<label>Your name<input name="contact" autocomplete="name" required maxlength="100"></label>
+<label>Email<input name="email" autocomplete="email" type="email" required maxlength="200"></label>
+<label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+<label>GSTIN (optional)<input name="gstin" maxlength="15" pattern="[0-9]{2}[A-Za-z0-9]{13}" title="Enter a 15-character GSTIN starting with two digits"></label>
+<label>Quantity<input name="quantity" type="number" min="1" max="100000" step="1" required></label>
+<label class="rfq-wide">Products or bundle requirements<textarea name="items" rows="3" maxlength="1500" required></textarea></label>
+<label class="rfq-wide">Customization (optional)<textarea name="customization" rows="2" maxlength="600" placeholder="Logo, packaging or other requests"></textarea></label>
+<label>Delivery cities<input name="cities" maxlength="200" required></label>
+<label>Primary delivery pincode<input name="pincode" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" required title="Enter a six-digit Indian pincode"></label>
+<label>Requested deadline (optional)<input name="deadline" type="date"></label>
+<label>Budget in INR (optional)<input name="budget" maxlength="100" placeholder="Total or per unit"></label>
+<label>Request type<select name="request"><option>Quote</option><option>Sample</option><option>Demo</option></select></label>
+</div><label class="rfq-consent"><input name="consent" type="checkbox" required> I agree that Ritzy may contact me about this request using the details I provide.</label><p><a href="help.html">Privacy and customer care</a></p><button class="ed-button" type="submit">Review request</button></form>
+<section id="rfq-review" hidden class="ed-section" aria-labelledby="rfq-review-title"><h2 id="rfq-review-title" tabindex="-1">Review your request</h2><pre id="rfq-draft"></pre><div class="rfq-actions"><button id="rfq-edit" type="button">Edit request</button><a class="ed-button" id="rfq-email">Open email draft</a><button id="rfq-copy" type="button">Copy request</button></div><p id="rfq-feedback" role="status"></p><p>Send the draft from your email app to share it with Ritzy. Your request stays in this page until you choose to share it. A requested deadline is subject to Ritzy's confirmation.</p></section></main><footer data-shell></footer></body></html>

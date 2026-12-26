@@ -97,3 +97,14 @@ footer[data-shell] .logo i {background:#eee;color:#252525}
   .collection-banner>div {padding:20px}
   header[data-shell] {gap:6px}
 }
+
+.shop-menu {position:relative}
+.shop-menu summary {cursor:pointer;padding:9px 14px;font-size:12px;font-weight:600;list-style:none}
+.shop-menu summary::-webkit-details-marker {display:none}
+.shop-menu>div {position:absolute;top:100%;left:0;min-width:230px;max-height:65vh;overflow:auto;display:grid;background:white;border:1px solid #dedbd4;border-radius:12px;padding:8px;box-shadow:0 12px 28px #0002;z-index:15}
+@media(max-width:1250px) {
+ header[data-shell] nav {display:none}
+ header[data-shell] nav.open {display:grid;position:absolute;right:0;top:100%;max-height:75vh;max-width:calc(100vw - 24px);overflow:auto;background:white;border-radius:12px;padding:9px}
+ header[data-shell] .mobile-menu {display:block;border:1px solid #c8c6c1;border-radius:18px;background:transparent;padding:8px 13px}
+ .shop-menu>div {position:static;box-shadow:none;min-width:0}
+}
