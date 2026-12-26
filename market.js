@@ -3,7 +3,7 @@
   const departments = window.RitzyDepartments;
   const params = new URLSearchParams(location.search);
   const byId = id => document.getElementById(id);
-  const money = value => value == null ? "Enquire for price" : new Intl.NumberFormat("en-IN", {style:"currency", currency:"INR", maximumFractionDigits:0}).format(value);
+  const money = value => value == null ? "Price pending · Request availability" : new Intl.NumberFormat("en-IN", {style:"currency", currency:"INR", maximumFractionDigits:0}).format(value);
   const linkFor = id => "product.html?id=" + encodeURIComponent(id);
   const deptFor = key => "shop.html?department=" + encodeURIComponent(key);
   const art = {
@@ -94,7 +94,10 @@
     const copy=el("section",null,"item-copy");
     copy.append(el("p",department,"overline"),el("h1",p.name),el("p",money(p.price),"cost"));
     if(p.price!=null)copy.append(el("small","Catalog price · Confirm availability with Ritzy","quiet"));
-    if (p.description)copy.append(el("p",p.description));
+    copy.append(el("p","Specifications, price, stock, fulfilment route and delivery date are pending confirmation.","quiet"));
+    const facts=el("dl",null,"specs");
+    for (const label of ["Exact variant and compatibility","Shipping class and destination delivery","Warranty and returns","Supplier stock check"]) facts.append(el("dt",label),el("dd","Pending confirmation"));
+    copy.append(facts);
     const figure=el("figure",null,"item-photo"); 
     if (p.image) figure.append(picture(p.image,p.name));
     else if (art[p.department]) {
@@ -106,7 +109,7 @@
     const form=el("form");
     const qty=el("input");qty.type="number";qty.min="1";qty.max="99";qty.required=true;qty.value="1";
     const label=el("label","Quantity");label.append(qty);
-    const add=el("button","Add to bag","pill");add.type="submit";
+    const add=el("button","Add to enquiry bag","pill");add.type="submit";
     const bag=anchor("bag.html","View bag","under");
     const status=el("p",null,"quiet");status.setAttribute("role","status");
     form.append(label,add);copy.append(form,bag,status);

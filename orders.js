@@ -28,7 +28,7 @@
       const more=button("+",()=>bag.set(id,quantity+1));
       more.disabled=quantity>=99;more.setAttribute("aria-label","Increase "+p.name+" quantity");
       controls.append(less,node("output",String(quantity)),more);
-      row.append(heading,node("span",p.price==null?"Price on request":money(p.price*quantity),"bag-line-price"),controls,button("Remove",()=>bag.remove(id),"order-text-btn"));
+      row.append(heading,node("span",p.price==null?"Price pending":money(p.price*quantity),"bag-line-price"),controls,button("Remove",()=>bag.remove(id),"order-text-btn"));
       return row;
     });
     get("bag-lines").replaceChildren(...rows);
