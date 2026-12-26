@@ -35,4 +35,3 @@ document.getElementById("rfq-copy").addEventListener("click",async() => {
     status.textContent = "Select and copy the request above, or open an email draft.";
   }
 });
-
