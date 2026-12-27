@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/orza-ring", "destination": "/orza-ring.html" }
+  ]
+}

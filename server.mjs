@@ -73,7 +73,7 @@ export async function handleRequest(req,res){
       return await save(req,res);
     }
     if(req.method!=="GET" && req.method!=="HEAD")return reply(res,405,{error:"Method unavailable."});
-    const path=decodeURIComponent(url.pathname);
+    const path=url.pathname==="/orza-ring"?"/orza-ring.html":decodeURIComponent(url.pathname);
     if(!/^\/(?:[\w-]+\.(?:html|css|js|json)|assets\/[\w ./()-]+)?$/.test(path) || path.includes(".."))return reply(res,404,{error:"Page unavailable."});
     const file=resolve(root,"."+ (path==="/"?"/index.html":path));
     if(!types[extname(file)]||!existsSync(file)||!realpathSync(file).startsWith(root+sep)||!statSync(file).isFile())return reply(res,404,{error:"Page unavailable."});

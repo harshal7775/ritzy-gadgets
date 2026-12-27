@@ -238,3 +238,20 @@ footer[data-shell]{background:var(--ink)}
  header[data-shell] .mobile-menu{padding:5px 9px}
 }
 @media(prefers-reduced-motion:reduce){.progress:after,.collection-link img,.listing-photo .mini{transition:none}}
+
+/* ORZA preview in the storefront and New Launches */
+.orza-launch{margin:24px 0;display:flex;align-items:center;justify-content:space-between;overflow:hidden;color:white;background:radial-gradient(ellipse 44% 150% at 78% 46%,#245061,#0e1f28 52%,transparent),#060c10;border-radius:20px;padding:0 8%}
+.orza-launch div{display:grid;gap:14px;padding:36px 0}
+.orza-launch small{color:#abecf2;letter-spacing:.17em;text-transform:uppercase;font-size:11px;font-weight:600}
+.orza-launch strong{font-size:clamp(36px,4.7vw,86px);letter-spacing:-.065em;font-weight:500;line-height:1.1}
+.orza-launch span{font-size:16px;color:#abecf2;font-weight:500}
+.orza-launch img{width:36%;height:clamp(200px,20vw,340px);object-fit:contain;filter:drop-shadow(0 14px 18px #0006)}
+.orza-launch:hover span{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:620px){
+ .orza-launch{margin:16px 0;padding:0 5%}
+ .orza-launch div{padding:23px 0;gap:10px}
+ .orza-launch strong{font-size:clamp(24px,7.2vw,36px)}
+ .orza-launch span{font-size:13px}
+ .orza-launch small{font-size:9px}
+ .orza-launch img{width:41%;height:150px}
+}
