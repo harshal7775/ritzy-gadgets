@@ -5,7 +5,7 @@
     "smart-home":"Smart Home", "smart-living":"Smart Living", "wellness-tech":"Wellness Tech"
   };
   window.RitzyDepartments = departments;
-  const brand = '<a class="logo" href="index.html" aria-label="Ritzy Gadgets home"><i>R</i>ritzy<span>gadgets</span></a>';
+  const brand = '<a class="logo" href="index.html" aria-label="Ritzy Gadgets home"><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><path fill="#ff6927" d="M7 4h17a9 9 0 0 1 3 17.5L34 32H23l-8-15h8a3 3 0 0 0 0-6H5zM5 14h9L9 32H0z"/></svg>ritzy<span>gadgets</span></a>';
   const header = document.querySelector("header[data-shell]");
   const footer = document.querySelector("footer[data-shell]");
   if (header) {
@@ -16,7 +16,7 @@
     ];
     const categoryLinks = Object.entries(departments).map(([id,label]) => '<a href="shop.html?department='+id+'">'+label+'</a>').join("");
     const navigation = '<details class="shop-menu"><summary>Shop</summary><div><a href="shop.html">All products</a>'+categoryLinks+'<a href="deals.html">Deal Of The Day</a></div></details>' + destinations.map(([href,label]) => '<a href="'+href+'">'+label+'</a>').join("");
-    header.innerHTML = brand + '<nav id="site-nav" aria-label="Main navigation">' + navigation + '</nav><div class="shell-actions"><a class="bag-link" href="bag.html">Bag <span data-count>0</span></a><button class="mobile-menu" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button></div>';
+    header.innerHTML = brand + '<nav id="site-nav" aria-label="Main navigation">' + navigation + '</nav><div class="shell-actions"><a href="shop.html#term" class="quick-search" aria-label="Search the catalog"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></a><a class="bag-link" href="bag.html"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3zM8 9V6a4 4 0 0 1 8 0v3"/></svg><span class="bag-label">Bag</span> <span data-count>0</span></a><button class="mobile-menu" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button></div>';
     const toggle = header.querySelector(".mobile-menu");
     header.querySelector(".shop-menu").addEventListener("toggle",event => {
       if (event.target.open) event.target.querySelector("a").focus();
@@ -36,7 +36,11 @@
     });
     document.addEventListener("keydown",e => {if (e.key === "Escape") close();});
     document.addEventListener("click",e => {if (!header.contains(e.target)) close();});
-    const update = () => header.querySelector("[data-count]").textContent = window.RitzyBag?.count() || 0;
+    const update = () => {
+      const count = window.RitzyBag?.count() || 0;
+      header.querySelector("[data-count]").textContent = count;
+      header.querySelector(".bag-link").setAttribute("aria-label", "Enquiry bag, " + count + (count === 1 ? " item" : " items"));
+    };
     update();
     window.RitzyBag?.subscribe(update);
     window.addEventListener("pageshow",update);

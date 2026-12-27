@@ -25,7 +25,11 @@
   }
   function card(product) {
     const a=anchor(linkFor(product.id),null,"listing");
-    if (product.image) a.append(picture(product.image,product.name,"mini"));
+    if (product.image) {
+      const photo = el("div", null, "listing-photo");
+      photo.append(picture(product.image, "", "mini"));
+      a.append(photo);
+    }
     a.append(el("small",departments[product.department]),el("strong",product.name),el("span",money(product.price),"money"));
     return a;
   }
@@ -33,7 +37,7 @@
     const requested=params.get("department");
     const department=Object.hasOwn(departments,requested)?requested:"";
     const pool=products.filter(p=>!department||p.department===department);
-    const heading=departments[department]||"Shop Category";
+    const heading=departments[department]||"All products";
     byId("shop-title").textContent=heading;
     document.title=heading+" | Ritzy Gadgets";
     const banner=byId("shop-art");
