@@ -87,7 +87,7 @@
                 const edge=Math.hypot(max(0,panel-.237),max(0,abs(h)-.067))-.085;
                 if(edge<0){level=10+shine*.09;blue*=.25}
                 if(abs(edge)<.009)level+=60;
-                const pos=abs(loc)-.49, localX=abs(pos)>.091?abs(pos)-.182:pos;
+                const pos=.49-abs(loc), localX=abs(pos)>.091?abs(pos)-.182:pos;
                 const round=pos>.091;
                 const d=round?Math.hypot(localX,h):Math.hypot(max(0,abs(localX)-.039),max(0,abs(h)-.036))+.039;
                 if(d<.072){level=5;blue=0}

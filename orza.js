@@ -28,19 +28,23 @@
   const links=all("#sections a");
   const sections=all("main>section");
   function markPosition() {
-    const at=sections.filter(el=>el.getBoundingClientRect().top<window.innerHeight*.35).pop();
+    const at=sections.filter(el=>!el.hidden && el.getBoundingClientRect().top<window.innerHeight*.35).pop();
     for(const link of links) {
       if(at && link.hash==="#"+(at.id==="daylight"?"ring":at.id))link.setAttribute("aria-current","location");
       else link.removeAttribute("aria-current");
     }
   }
-  if ("IntersectionObserver" in window) {
-    const observer=new IntersectionObserver(markPosition,{rootMargin:"-25% 0px -55% 0px"});
-    sections.forEach(section=>observer.observe(section));
+  let navFrame=0;
+  function schedulePosition(){
+    if (navFrame) return;
+    navFrame=requestAnimationFrame(()=>{navFrame=0;markPosition()});
   }
+  window.addEventListener("scroll",schedulePosition,{passive:true});
+  window.addEventListener("resize",schedulePosition);
+  schedulePosition();
 
   const gallery=$(".gallery"), images=all(".glass img");
-  const labels=["Studio concept","Ring concept","Cutaway study","Interior detail"];
+  const labels=["Studio concept","Graphite finish","Interior detail"];
   let index=0, startX, startY;
   function move(step) {
     index=(index+step+images.length)%images.length;
@@ -66,7 +70,7 @@
   const concept=[
     ["meal","Meal photos","Photograph your thali for an AI estimate of the nutrients in your meal."],
     ["talk","Voice & chat","“Aaj lunch mein dal aur chawal.” Log meals by voice or text in English, Hindi or Hinglish."],
-    ["family","Household","Your log is private by default. You choose what to share with your family."]
+    ["import","Data import","Import an Apple Health export or a CSV file into ÖRZA. You can also use Health Connect with an automation app on Android."]
   ];
   const topics=all(".choices button");
   topics.forEach((btn,i)=>btn.addEventListener("click",()=>{
@@ -89,20 +93,22 @@
     if(!form.reportValidity())return;
     const name=$("#person").value.trim(), email=$("#address").value.trim();
     const message=["Hello Ritzy Gadgets,","","Please email me when pre-orders open for the ÖRZA Ring.",
-      "I agree to receive email updates about this launch at "+email+".","",name || "Thank you"].join("\n");
+      "My email address for this launch update is "+email+".","",name || "Thank you"].join("\n");
     $("#draft pre").textContent=message;
     $("#send").href="mailto:connect@ritzygadgets.com?subject="+encodeURIComponent("ÖRZA Ring pre-order interest")+"&body="+encodeURIComponent(message);
     feedback.textContent="";
     form.hidden=true;
     draft.hidden=false;
-    $("#draft h3").focus();
+    $("#draft h3").focus({preventScroll:true});
+    draft.scrollIntoView?.({block:"start"});
   });
   $("#edit").addEventListener("click",()=>{
     draft.hidden=true;
     $("#send").removeAttribute("href");
     $("#draft pre").textContent="";
     form.hidden=false;
-    $("#person").focus();
+    $("#person").focus({preventScroll:true});
+    form.scrollIntoView?.({block:"start"});
   });
   $("#copy").addEventListener("click",async()=>{
     try {
