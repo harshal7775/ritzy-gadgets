@@ -3,7 +3,7 @@
 (() => {
   const section=document.querySelector(".turn"), viewer=section.querySelector(".turn-view");
   const fallback=()=>{
-    document.querySelectorAll('a[href="#ring"]').forEach(a=>a.href="#daylight");
+    document.querySelectorAll('a[href="#ring"]').forEach(a=>a.href="#overview");
     document.querySelector(".explore").firstChild.textContent="Explore ";
   };
   if(!window.matchMedia || !window.CanvasRenderingContext2D)return fallback();

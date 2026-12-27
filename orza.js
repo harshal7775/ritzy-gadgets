@@ -30,7 +30,7 @@
   function markPosition() {
     const at=sections.filter(el=>!el.hidden && el.getBoundingClientRect().top<window.innerHeight*.35).pop();
     for(const link of links) {
-      if(at && link.hash==="#"+(at.id==="daylight"?"ring":at.id))link.setAttribute("aria-current","location");
+      if(at && link.hash==="#"+(at.id==="features"?"app":at.id))link.setAttribute("aria-current","location");
       else link.removeAttribute("aria-current");
     }
   }
@@ -44,7 +44,7 @@
   schedulePosition();
 
   const gallery=$(".gallery"), images=all(".glass img");
-  const labels=["Studio concept","Graphite finish","Interior detail"];
+  const labels=["Studio concept","Graphite finish"];
   let index=0, startX, startY;
   function move(step) {
     index=(index+step+images.length)%images.length;
