@@ -30,7 +30,7 @@
   function markPosition() {
     const at=sections.filter(el=>el.getBoundingClientRect().top<window.innerHeight*.35).pop();
     for(const link of links) {
-      if(at && link.hash==="#"+at.id)link.setAttribute("aria-current","location");
+      if(at && link.hash==="#"+(at.id==="daylight"?"ring":at.id))link.setAttribute("aria-current","location");
       else link.removeAttribute("aria-current");
     }
   }
@@ -40,7 +40,7 @@
   }
 
   const gallery=$(".gallery"), images=all(".glass img");
-  const labels=["Ring concept","Cutaway study","Interior detail"];
+  const labels=["Studio concept","Ring concept","Cutaway study","Interior detail"];
   let index=0, startX, startY;
   function move(step) {
     index=(index+step+images.length)%images.length;
@@ -62,11 +62,11 @@
     if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1);
   },{passive:true});
 
-  // Illustrations only. Replace these examples once the companion app is approved.
+  // Public web app features, illustrated independently of ring pairing.
   const concept=[
-    ["moon","Sleep patterns","See how your bedtime shifts between workdays and weekends."],
-    ["movement","Movement","Look for the times of day when you tend to get up and move."],
-    ["day","Daily routine","Compare a busy workday with a slower day at home."]
+    ["meal","Meal photos","Photograph your thali for an AI estimate of the nutrients in your meal."],
+    ["talk","Voice & chat","“Aaj lunch mein dal aur chawal.” Log meals by voice or text in English, Hindi or Hinglish."],
+    ["family","Household","Your log is private by default. You choose what to share with your family."]
   ];
   const topics=all(".choices button");
   topics.forEach((btn,i)=>btn.addEventListener("click",()=>{
@@ -76,6 +76,10 @@
     $(".orb use").setAttribute("href","#"+icon);
     $(".phone h3").textContent=title;
     $(".phone p").textContent=description;
+    const phone=$(".phone");
+    if (window.matchMedia?.("(max-width:800px)").matches && phone.getBoundingClientRect().bottom>window.innerHeight) {
+      phone.scrollIntoView({block:"nearest"});
+    }
   }));
 
   // Keep contact details in this tab. Only an explicit mail or copy action exports a draft.
