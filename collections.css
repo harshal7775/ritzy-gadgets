@@ -1,0 +1,85 @@
+/* The same navigation also sits above the full Shop catalogue. */
+.series-page .ed-main{max-width:1600px;padding:12px clamp(18px,4vw,70px) 60px}
+.series-page .ed-crumb{margin:5px 0 16px}
+.series-page .series-hero{grid-template-columns:1.4fr 1fr;padding:clamp(22px,2.1vw,40px) 6%;min-height:0}
+.series-page .series-hero img{height:clamp(160px,14.5vw,226px)}
+.series-page .series-hero h1{font-size:clamp(54px,5vw,84px);margin:0}
+.series-page .series-hero p.series-tag{margin:0 0 10px}
+.series-page .series-hero p:not(.series-tag){font-size:clamp(15px,1.18vw,19px);margin:12px 0 0;max-width:46ch;line-height:1.42}
+.range-switch,.range-tools,.range-meta,.range-end,.range-callout{display:flex;align-items:center}
+.range-switch{gap:clamp(20px,3vw,54px);margin:12px 0 22px;border-bottom:1px solid #d6d6d5}
+.range-switch a{display:flex;gap:8px;align-items:baseline;padding:17px 0;font-size:16px;font-weight:600;color:#54555a;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.range-switch a:last-child{margin-left:auto}
+.range-switch a span{font-size:12px;font-variant-numeric:tabular-nums;color:#62636a}
+.range-switch a[aria-current],.range-switch a:hover{color:#171719;border-color:#f46927}
+.range-switch a[aria-current] span{color:#a03402}
+.range-tools{display:grid;grid-template-columns:minmax(190px,1.6fr) 1fr 1fr .7fr;gap:12px}
+.range-tools>*{width:100%;min-width:0;height:48px;padding:0 14px;color:#222328;border:1px solid #d8d9db;background:white;border-radius:12px;font:500 14px/1.4 "Segoe UI",Arial,sans-serif}
+.range-tools select{cursor:pointer;text-overflow:ellipsis}
+.find-product{display:flex;align-items:center;gap:11px}
+.find-product input{border:0;background:transparent;padding:0;width:100%;min-width:0;outline:none;font:inherit;color:inherit}
+.find-product svg{flex:none}
+.find-product:focus-within,.range-tools select:focus-visible,.range-switch a:focus-visible,.range-card:focus-visible{outline:2px solid #9d400c;outline-offset:2px}
+.range-meta{margin:16px 0 19px;font-size:14px;gap:16px;flex-wrap:wrap}
+.range-meta span{font-size:13px;color:#555963;margin-left:auto;line-height:1.45}
+.range-meta button{padding:0;color:#a13b09;font:600 14px "Segoe UI",sans-serif;background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.range-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,22px)}
+.range-card{display:flex;flex-direction:column;padding:13px;min-width:0;background:white;color:#18191c;border:1px solid #e3e3e3;border-radius:18px;text-decoration:none;transition:box-shadow .22s,border-color .22s}
+.range-photo{background:#f6f6f6;display:grid;place-items:center;aspect-ratio:1.32;overflow:hidden;border-radius:12px;grid-template:100% / 100%}
+.range-photo img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;mix-blend-mode:multiply;transition:transform .4s ease}
+.range-card small{margin:16px 5px 6px;color:#64656b;font-size:12px;font-weight:500}
+.range-card h2{color:inherit;margin:0 5px 18px;line-height:1.28;font-size:clamp(17px,1.32vw,22px);letter-spacing:-.032em;overflow-wrap:anywhere}
+.range-action{display:flex;align-items:center;justify-content:space-between;gap:4px;border-top:1px solid #e7e7e8;margin:auto 5px 0;padding:12px 0 2px;color:#9a3407;font-size:14px;font-weight:600}
+.range-action span{font-size:18px}
+.range-empty{grid-column:1/-1;padding:4rem 1rem;text-align:center;border-block:1px solid #dedede}
+.range-empty p{margin:12px auto 20px}
+.range-empty a,.range-end a,.range-callout a{color:#923606;font-weight:600;line-height:1.3}
+.range-end{justify-content:space-between;gap:12px;padding:28px 0;font-size:15px}
+.range-callout{border-top:1px solid #ddd;gap:22px;flex-wrap:wrap;padding-top:30px}
+.range-callout h2{margin:0 auto 0 0}
+@media(hover:hover){
+ .range-card:hover{border-color:#bbb;box-shadow:0 12px 24px #1818120d}
+ .range-card:hover img{transform:scale(1.045)}
+}
+@media(max-width:1050px){
+ .range-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .range-tools{grid-template-columns:1fr 1fr 1fr}
+ .find-product{grid-column:1/-1}
+ .range-meta{gap:8px 18px}
+ .range-meta span{width:100%}
+}
+@media(max-width:760px){
+ .series-page .series-hero{display:grid;grid-template-columns:1.45fr 1fr;gap:0;padding:22px 5%}
+ .series-page .series-hero img{height:135px}
+ .series-page .series-hero h1{font-size:clamp(28px,7.8vw,50px)}
+ .series-page .series-hero p.series-tag{font-size:10px;letter-spacing:.09em}
+ .series-page .series-hero p.series-tag:before{display:none}
+ .series-page .series-hero p:not(.series-tag){font-size:13px;margin-top:8px}
+ .range-switch{gap:14px;justify-content:space-between;margin:7px 0 16px}
+ .range-switch a{font-size:14px;display:grid;gap:4px;padding:12px 0}
+ .range-switch a:last-child{margin-left:0}
+ .range-tools{gap:8px}
+ .range-tools>*{padding-inline:8px;font-size:13px;height:44px;border-radius:9px}
+ .find-product input{font-size:16px}
+ .range-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .range-card{padding:8px;border-radius:13px}
+ .range-photo{aspect-ratio:1;border-radius:9px}
+ .range-card h2{font-size:16px;margin:0 2px 12px}
+ .range-card small{margin:10px 2px 4px;font-size:11px}
+ .range-action{font-size:12px;margin-inline:2px;padding:9px 0 2px}
+ .range-action span{font-size:15px}
+}
+@media(max-width:550px){
+ .series-page .ed-main{padding:8px 14px 25px}
+ .range-switch{gap:7px}
+ .range-switch a{font-size:clamp(11px,3.25vw,14px)}
+ .range-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .range-tools #order{grid-column:1/-1}
+ .range-meta{margin:12px 0}
+ .range-end{font-size:13px}
+}
+@media(max-width:360px){.range-card h2{font-size:14px}.range-action span{display:none}.series-page .series-hero img{height:104px}}
+@media(prefers-reduced-motion:reduce){.range-card,.range-photo img{transition:none}}
+
+.range-tools input::placeholder{font-weight:400;color:#676a70}
+.market .trail{flex-wrap:wrap;overflow-wrap:anywhere}

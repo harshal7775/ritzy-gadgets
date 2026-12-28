@@ -1,7 +1,10 @@
 (() => {
   const get=id=>document.getElementById(id);
   const bag=window.RitzyBag;
-  const products=new Map(window.RITZY_PRODUCTS.map(p=>[p.id,p]));
+  const products=new Map(window.RITZY_PRODUCTS.map(p=>{
+    const title=window.RitzyCollections?.items[p.id]?.[5];
+    return [p.id,title?{...p,name:title}:p];
+  }));
   const lines=()=>bag.entries().filter(row=>products.has(row.id));
   const money=n=>"₹"+n.toLocaleString("en-IN");
   function node(tag,text,cls) {

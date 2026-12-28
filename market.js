@@ -1,5 +1,5 @@
 (() => {
-  const products = window.RITZY_PRODUCTS;
+  const products = window.RitzyBrowse?.products || window.RITZY_PRODUCTS;
   const departments = window.RitzyDepartments;
   const params = new URLSearchParams(location.search);
   const byId = id => document.getElementById(id);
@@ -34,6 +34,7 @@
     return a;
   }
   function shop() {
+    window.RitzyBrowse?.navigation(document.querySelector(".collection-banner"), "all");
     const requested=params.get("department");
     const department=Object.hasOwn(departments,requested)?requested:"";
     const pool=products.filter(p=>!department||p.department===department);
@@ -62,8 +63,9 @@
     let limit=24;
     function render() {
       const query=field.value.trim().toLowerCase();
-      const rows=pool.filter(p=>(p.name+" "+departments[p.department]).toLowerCase().includes(query));
+      const rows=pool.filter(p=>window.RitzyBrowse?.matches(p,query) ?? p.name.toLowerCase().includes(query));
       rows.sort((a,b)=>{
+        if(sort.value==="za") return b.name.localeCompare(a.name);
         if(sort.value==="name") return a.name.localeCompare(b.name);
         if(sort.value==="featured") return Number(!!b.image)-Number(!!a.image);
         if(a.price==null||b.price==null) return Number(a.price==null)-Number(b.price==null);
@@ -94,6 +96,7 @@
     document.title=p.name+" | Ritzy Gadgets";
     const crumbs=el("div",null,"trail");
     crumbs.append(anchor("index.html","Home")," / ",anchor(deptFor(p.department),department)," / ",p.name);
+    if(p.group) crumbs.append(" / ",anchor(p.group+".html#products",p.groupName+" collection"));
     const layout=el("div",null,"item-layout");
     const copy=el("section",null,"item-copy");
     copy.append(el("p",department,"overline"),el("h1",p.name),el("p",money(p.price),"cost"));
