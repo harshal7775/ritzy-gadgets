@@ -367,9 +367,21 @@ body{background:var(--ink);color:#faf8f5}
 .sample{padding:12px 9px;border-radius:14px;color:#fff0d8;background:#ffffff0f;font-size:13px;margin-bottom:12px}
 .phone .orb{margin-block:28px}.phone p{margin-bottom:13px}
 .app-content,.demo,.interest-layout,.faq-layout{animation:none}
-.interest{background:radial-gradient(ellipse at 20% 95%,#2c2017,transparent 53%),#090909}
+.interest{padding:clamp(48px,4.5vw,84px) 0;background:#0a0909}
+.interest-layout{align-items:center}
 .interest h2 em{background:none;color:var(--sand)}
-.closing{display:block;max-height:264px;width:100%;object-fit:contain;margin:26px 0 0;mix-blend-mode:normal;mask-image:radial-gradient(ellipse,black 52%,transparent 74%)}
+.interest-layout>div:first-child{position:relative;isolation:isolate}
+.interest-layout>div:first-child>p:not(.kicker){margin-top:18px;color:#ded8d2;font-size:clamp(16px,1.12vw,19px);line-height:1.55;max-width:48ch}
+.interest-layout>div:first-child:after{content:"";position:absolute;inset:auto 0 0;height:48%;z-index:-1;background:radial-gradient(ellipse 24% 4% at 50% 92%,#030202e0,transparent),radial-gradient(ellipse 50% 49% at 50% 52%,#38251b,transparent)}
+.closing{display:block;width:min(100%,clamp(285px,24vw,415px));height:auto;aspect-ratio:800/666;margin:0 auto;mask-image:radial-gradient(ellipse 38% 45% at 50.6% 53.2%,#000 81%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 38% 45% at 50.6% 53.2%,#000 81%,transparent 100%)}
+@media(max-width:800px){
+ .interest-layout{gap:20px}
+ .interest-layout>div:first-child{text-align:center}
+ .interest-layout .kicker{justify-content:center}
+ .interest-layout .kicker:before{display:none}
+ .interest-layout>div:first-child>p:not(.kicker){margin-inline:auto}
+ .interest-layout #updates,.interest-layout #draft{justify-self:center}
+}
 .faq{background:#fcfaf6}
 footer{background:#090909}
 @media(min-width:801px) and (max-width:1100px){
@@ -409,7 +421,7 @@ footer{background:#090909}
  .wear .clip video{object-position:53% center}
  .chapters{gap:4vw;bottom:4%}.chapters button{font-size:13px;min-width:66px}
  .exhibit .motion{top:2%;bottom:auto;right:4%;font-size:0;width:40px;height:40px;min-height:40px;justify-content:center;background:#09090999;border-radius:50%;gap:0}
- .closing{height:165px}
+ .closing{width:min(70vw,248px)}
  .app h2,.interest h2{font-size:48px}
  .app-layout,.faq-layout,.interest-layout{width:88%}
 }
